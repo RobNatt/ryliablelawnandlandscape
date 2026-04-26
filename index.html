@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ryliable Lawn and Landscape | Landscaping in Omaha</title>
+  <meta name="description" content="Ryliable Lawn and Landscape delivers clean, curb-appeal focused landscaping in Omaha with friendly local service and fast free estimates. Call 402-707-2753 today.">
+  <meta name="theme-color" content="#1f5f37">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #1f5f37;
+      --accent: #82cc43;
+      --dark: #102317;
+      --light: #f4faef;
+      --surface: #ffffff;
+      --muted: #496353;
+      --border: #d7e4d8;
+      --focus: #0b84f3;
+      --space-1: 0.5rem;
+      --space-2: 0.75rem;
+      --space-3: 1rem;
+      --space-4: 1.5rem;
+      --space-5: 2rem;
+      --space-6: 3rem;
+      --space-7: 4rem;
+      --radius-md: 0.95rem;
+      --radius-lg: 1.3rem;
+      --container: min(100% - 2rem, 74rem);
+      --header-h: 4.5rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.25rem;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", sans-serif;
+      color: var(--dark);
+      background:
+        radial-gradient(1200px 500px at 12% -5%, rgba(130, 204, 67, 0.2), transparent 65%),
+        radial-gradient(1000px 500px at 95% 8%, rgba(31, 95, 55, 0.18), transparent 70%),
+        var(--light);
+      line-height: 1.55;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Oswald", sans-serif;
+      letter-spacing: 0.01em;
+      line-height: 1.12;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: var(--container);
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      transition: background-color 200ms ease, box-shadow 200ms ease, backdrop-filter 200ms ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(244, 250, 239, 0.84);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 22px rgba(16, 35, 23, 0.12);
+    }
+
+    .nav-shell {
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      padding-block: 0.45rem;
+    }
+
+    .brand {
+      color: var(--brand);
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--dark);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.3rem 0.6rem;
+      transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+    }
+
+    .nav-links a:hover {
+      border-color: rgba(31, 95, 55, 0.35);
+      color: var(--brand);
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    section[id] {
+      scroll-margin-top: 5.25rem;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding-top: calc(var(--header-h) + var(--space-6));
+      padding-bottom: var(--space-6);
+      position: relative;
+      overflow: clip;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(16, 35, 23, 0.86) 34%, rgba(16, 35, 23, 0.52) 62%, rgba(16, 35, 23, 0.22) 100%),
+        url("https://picsum.photos/seed/omaha-yard-lush/1600/1100");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -16rem;
+      height: 12rem;
+      z-index: -1;
+      transform: skewY(-4deg);
+      transform-origin: bottom right;
+      background: linear-gradient(90deg, rgba(130, 204, 67, 0.7), rgba(31, 95, 55, 0.86));
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: var(--space-5);
+      align-items: end;
+    }
+
+    .hero-copy {
+      max-width: 42rem;
+      color: #f6fff3;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      font-weight: 700;
+      padding: 0.32rem 0.72rem;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 999px;
+      margin-bottom: var(--space-4);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      margin-bottom: var(--space-3);
+      max-width: 11ch;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+      color: rgba(246, 255, 243, 0.9);
+      max-width: 45ch;
+      margin-bottom: var(--space-4);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      border-radius: 0.8rem;
+      padding: 0.9rem 1.35rem;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 1.02rem;
+      transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #15310f;
+      box-shadow: 0 12px 24px rgba(130, 204, 67, 0.32);
+      animation: pulse 2.2s infinite;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 16px 30px rgba(130, 204, 67, 0.42);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f6fff3;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .trust-badge {
+      align-self: start;
+      background: rgba(16, 35, 23, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f5fff1;
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.95rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: revealUp 520ms ease forwards;
+    }
+
+    .delay-1 { animation-delay: 120ms; }
+    .delay-2 { animation-delay: 220ms; }
+    .delay-3 { animation-delay: 320ms; }
+    .delay-4 { animation-delay: 420ms; }
+
+    .proof-bar {
+      position: relative;
+      background: var(--surface);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .proof-bar::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 0.55rem;
+      background: repeating-linear-gradient(-45deg, rgba(31, 95, 55, 0.85) 0 14px, rgba(130, 204, 67, 0.9) 14px 28px);
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+      padding: var(--space-4) 0 calc(var(--space-4) + 0.35rem);
+    }
+
+    .proof-item {
+      background: linear-gradient(130deg, #ffffff, #f4faef);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      text-align: center;
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .section {
+      padding: var(--space-7) 0;
+      position: relative;
+    }
+
+    .section + .section::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 0.5rem;
+      background: linear-gradient(90deg, rgba(31, 95, 55, 0.9), rgba(130, 204, 67, 0.95), rgba(31, 95, 55, 0.9));
+      clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%);
+    }
+
+    .section-head {
+      max-width: 46rem;
+      margin-bottom: var(--space-5);
+    }
+
+    .kicker {
+      display: inline-block;
+      text-transform: uppercase;
+      color: var(--brand);
+      letter-spacing: 0.11em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: var(--space-2);
+    }
+
+    .section h2 {
+      font-size: clamp(1.8rem, 3.8vw, 3rem);
+      margin-bottom: var(--space-2);
+      color: var(--dark);
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: 0 8px 18px rgba(16, 35, 23, 0.08);
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 28px rgba(16, 35, 23, 0.14);
+      border-color: rgba(31, 95, 55, 0.55);
+    }
+
+    .service-icon {
+      width: 2.2rem;
+      height: 2.2rem;
+      margin-bottom: var(--space-3);
+      color: var(--brand);
+    }
+
+    .service-card h3 {
+      font-size: 1.34rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .service-card p {
+      color: var(--muted);
+    }
+
+    .why {
+      background: linear-gradient(140deg, rgba(31, 95, 55, 0.08), rgba(130, 204, 67, 0.12));
+    }
+
+    .why-grid {
+      display: grid;
+      gap: var(--space-5);
+      align-items: center;
+    }
+
+    .benefits {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .benefit {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .benefit::before {
+      content: "✓";
+      flex: 0 0 1.5rem;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-top: 0.1rem;
+      background: rgba(130, 204, 67, 0.28);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .why-visual img {
+      width: 100%;
+      min-height: 20rem;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      border: 3px solid rgba(255, 255, 255, 0.84);
+      box-shadow: 0 18px 34px rgba(16, 35, 23, 0.16);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .testimonial {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      box-shadow: 0 8px 18px rgba(16, 35, 23, 0.08);
+    }
+
+    .stars {
+      color: #5fba2f;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-1);
+    }
+
+    .testimonial p {
+      color: var(--muted);
+      margin-bottom: var(--space-2);
+    }
+
+    .testimonial strong {
+      font-size: 0.95rem;
+      color: var(--dark);
+    }
+
+    .contact-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 14px 28px rgba(16, 35, 23, 0.1);
+      padding: var(--space-5);
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: var(--space-5);
+    }
+
+    .contact-meta {
+      display: grid;
+      gap: 0.45rem;
+      margin-top: var(--space-3);
+      color: var(--muted);
+    }
+
+    .contact-meta a {
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .field {
+      margin-bottom: 0.95rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--dark);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+      background: #fff;
+      padding: 0.68rem 0.8rem;
+    }
+
+    textarea {
+      min-height: 7rem;
+      resize: vertical;
+    }
+
+    .footer {
+      background: #f1f8ed;
+      border-top: 1px solid var(--border);
+      padding: var(--space-5) 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: var(--space-3);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      font-weight: 700;
+    }
+
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 12px 24px rgba(130, 204, 67, 0.3); }
+      50% { box-shadow: 0 18px 34px rgba(130, 204, 67, 0.44); }
+    }
+
+    @media (min-width: 480px) {
+      .hero-cta {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .proof-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+
+      .trust-badge {
+        justify-self: end;
+      }
+
+      .proof-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .why-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr 1.1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.1fr 1fr 1fr;
+        text-align: left;
+        align-items: center;
+      }
+
+      .footer-links {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .service-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="#hero" aria-label="Go to top">Ryliable Lawn and Landscape</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#hero">Home</a>
+        <a href="#services">Services</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow reveal">Friendly Omaha Landscaping Pros</span>
+          <h1 id="hero-title" class="reveal delay-1">Omaha's Go-To Landscaping Team</h1>
+          <p class="reveal delay-2">Get a clean, healthy yard you are proud to come home to, with dependable service and clear communication from day one.</p>
+          <div class="hero-cta reveal delay-3">
+            <a class="btn btn-primary" href="tel:4027072753" aria-label="Call now 402-707-2753">Call Now: 402-707-2753</a>
+            <a class="btn btn-secondary" href="#contact" aria-label="Jump to free quote form">Get a Free Quote</a>
+          </div>
+        </div>
+        <div class="trust-badge reveal delay-4" aria-label="Trust indicator">5-Star Rated by Omaha Homeowners</div>
+      </div>
+    </section>
+
+    <section class="proof-bar" aria-label="Trust signals">
+      <div class="container proof-grid">
+        <div class="proof-item">Licensed &amp; Insured</div>
+        <div class="proof-item">5-Star Rated</div>
+        <div class="proof-item">Locally Owned</div>
+        <div class="proof-item">Free Estimates</div>
+      </div>
+    </section>
+
+    <section id="services" class="section" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Services</span>
+          <h2 id="services-title">Everything You Need, Done Right</h2>
+          <p class="section-sub">Proudly serving Omaha, Papillion, Bellevue, La Vista, Elkhorn, Gretna and surrounding areas with landscaping that boosts curb appeal all season.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17c0-4 2.5-8 8-10 1 5.5-1.5 9.5-5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7 21h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <h3>Lawn Mowing &amp; Edging</h3>
+            <p>Sharp lines, even cuts, and consistent weekly care so your lawn always looks intentional.</p>
+          </article>
+          <article class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18h16M7 18V8h10v10M10 8V5h4v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Landscape Design Refresh</h3>
+            <p>Smart plant and bed updates that fit your home style, sun exposure, and maintenance goals.</p>
+          </article>
+          <article class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 3v7M18 3v7M4 10h16M7 14l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Seasonal Cleanups</h3>
+            <p>Spring and fall cleanup plans that keep your property healthy through Omaha's weather swings.</p>
+          </article>
+          <article class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 20h18M6 20l2-8h8l2 8M9 12V8h6v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Mulch &amp; Bed Maintenance</h3>
+            <p>Fresh mulch, crisp bed lines, and weed control that instantly elevates the front of your home.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-us" class="section why" aria-labelledby="why-title">
+      <div class="container why-grid">
+        <div>
+          <span class="kicker">Why Homeowners Choose Us</span>
+          <h2 id="why-title">Why Omaha trusts Ryliable Lawn and Landscape</h2>
+          <p class="section-sub" style="margin: 0 0 1.2rem;">Omaha summers and freeze-thaw winters are rough on yards. We build practical plans that keep your landscape clean, durable, and great-looking year-round.</p>
+          <div class="benefits">
+            <div class="benefit">Friendly crew that shows up when scheduled</div>
+            <div class="benefit">Straightforward pricing with no hidden fees</div>
+            <div class="benefit">Service plans built around your yard and budget</div>
+            <div class="benefit">Consistent quality checks on every visit</div>
+          </div>
+        </div>
+        <div class="why-visual">
+          <img src="https://picsum.photos/seed/omaha-garden-clean/900/1100" alt="Well-maintained landscaping work in Omaha" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section" aria-labelledby="testimonial-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Reviews</span>
+          <h2 id="testimonial-title">Real results from Omaha-area clients</h2>
+          <p class="section-sub">Home service trust comes from consistent outcomes. These reviews reflect the quality and communication we bring to every project.</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <p>"Our yard went from patchy to polished in one season. Super easy team to work with and very responsive."</p>
+            <strong>— Megan D., Omaha</strong>
+          </article>
+          <article class="testimonial">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <p>"They cleaned up our beds, re-edged everything, and now the house looks ten years newer from the street."</p>
+            <strong>— Tyler P., Bellevue</strong>
+          </article>
+          <article class="testimonial">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <p>"Reliable, friendly, and transparent on price. Exactly what we wanted from a local landscaping company."</p>
+            <strong>— Sara K., Papillion</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container contact-wrap">
+        <div class="contact-grid">
+          <div>
+            <span class="kicker">Get Started</span>
+            <h2 id="contact-title">Request Your Free Estimate</h2>
+            <p class="section-sub" style="margin-bottom: 1rem;">Tell us what you want done and we will send a clear quote fast. If you would rather talk, call us now.</p>
+            <a class="btn btn-primary" href="tel:4027072753" aria-label="Call 402-707-2753 now">Call Now: 402-707-2753</a>
+            <div class="contact-meta">
+              <p><strong>Address:</strong> 123 Main St, Omaha, Nebraska</p>
+              <p><strong>Hours:</strong> Mon-Sat, 7:00 AM - 6:30 PM</p>
+              <p><strong>Service Area:</strong> Omaha, Papillion, Bellevue, La Vista, Elkhorn &amp; Gretna</p>
+              <p><strong>Phone:</strong> <a href="tel:4027072753" aria-label="Call 402-707-2753">402-707-2753</a></p>
+            </div>
+          </div>
+          <form action="#" method="post" aria-label="Quote request form">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us about your yard goals..." required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" aria-label="Submit estimate request">Submit Quote Request</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-label="Site footer">
+    <div class="container footer-grid">
+      <p><strong>Ryliable Lawn and Landscape</strong><br>Landscaping in Omaha, Nebraska</p>
+      <div class="footer-links">
+        <a href="#hero">Home</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p><a href="tel:4027072753" aria-label="Call 402-707-2753">402-707-2753</a><br>&copy; <span id="year"></span> Ryliable Lawn and Landscape</p>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.querySelector(".site-header");
+    const year = document.getElementById("year");
+    year.textContent = new Date().getFullYear();
+
+    const onScroll = () => {
+      header.classList.toggle("scrolled", window.scrollY > 20);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  </script>
+</body>
+</html>
